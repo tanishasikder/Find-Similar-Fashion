@@ -10,7 +10,7 @@ services:
     env_file:
       - .env
     environment:
-      REDIS_URL: redis://redis:6379/0
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
     expose:
       - "8000"
     depends_on:
@@ -25,7 +25,7 @@ services:
     env_file:
       - .env
     environment:
-      REDIS_URL: redis://redis:6379/0
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
     depends_on:
       - redis
     restart: always
@@ -33,6 +33,16 @@ services:
   redis:
     image: redis:7-alpine
     restart: always
+
+  redisinsight:
+    image: redis/redisinsight:${REDISINSIGHT_VERSION:-latest}
+    container_name: ${REDISINSIGHT_CONTAINER_NAME:-redisinsight-dev}
+    ports:
+      - "${REDISINSIGHT_PORT:-8001}:5540"
+    volumes:
+      - redisinsight_data:/data
+    depends_on:
+      - redis
 
   # Reverse proxy in front of the api. Caddy gets and renews the
   # HTTPS certificate for the domains in the Caddyfile automatically
@@ -52,3 +62,6 @@ services:
 volumes:
   caddy_data:
   caddy_config:
+  redis_data:
+  redisinsight_data:
+
