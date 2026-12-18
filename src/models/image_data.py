@@ -35,13 +35,11 @@ def to_list(s):
     val = ast.literal_eval(s)
     return val if isinstance(val, list) else []
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=1) 
 def load_labels():
     '''
-    Reads and encodes the crop csv once. This used to run at import, but on
-    Windows every dataloader worker re-imports this module, so each worker
-    loaded pandas, sklearn and the whole csv again (~1.1 GB each) even though
-    the labels already come with the dataset. With 16 workers that ran out of memory
+    Reads and encodes the crop csv once. When this module is
+    reimported it does not allow the csv to load again
     '''
     # Only needed here, so workers that import this module don't load them
     import pandas as pd
