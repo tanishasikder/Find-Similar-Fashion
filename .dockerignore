@@ -12,7 +12,6 @@ mlruns
 mlflow.db
 training.log
 requirements-full.txt
-requirements-dev.txt
 tests
 
 # The app only reads the class labels from data/ at runtime
