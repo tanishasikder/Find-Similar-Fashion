@@ -47,7 +47,6 @@ def verify_jwt(credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme
             audience=EXPECTED_AUDIENCE,
             issuer=EXPECTED_ISSUER
         )
-
         return payload
 
     except (InvalidTokenError, PyJWKClientError) as e:
