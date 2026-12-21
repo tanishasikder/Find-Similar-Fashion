@@ -3,17 +3,16 @@
 # For GPU training, reinstall torch afterwards from the cu128 index:
 #   pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
 
-# Training (src/models/train_image_extraction.py, image_data.py)
-mlflow==3.8.1
+# Development and data-science dependencies
+mlflow==3.13.0
 pandas==2.3.3
-scikit-learn==1.8.0
+scikit-learn==1.7.2
 tqdm==4.67.1
 
 # Tests
-pytest==7.4.4
+pytest==9.0.3
 
-# RAG PDF ingest (ingest_pdf in src/services/rag.py). The other RAG and search
-# packages are pinned in requirements.txt, so do not repeat them here
+# RAG PDF ingest
 langchain-community==0.4.1
 langchain-text-splitters==1.1.0
 pypdf==6.21.1
