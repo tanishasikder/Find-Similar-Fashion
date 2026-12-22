@@ -4,7 +4,7 @@ services:
     image: fashion-app:latest # Built once here, then reused by celery_worker
     command: >
       gunicorn src.main:app
-      --workers 3
+      --workers 1
       --worker-class uvicorn.workers.UvicornWorker
       --bind 0.0.0.0:8000
     env_file:

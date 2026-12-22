@@ -20,6 +20,6 @@ COPY . .
 
 # Shell form so ${PORT} expands: Render sets PORT; locally it falls back to 8000.
 # "exec" makes gunicorn PID 1 so it receives shutdown signals.
-CMD exec gunicorn src.main:app --workers 3 --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:${PORT:-8000}
+CMD exec gunicorn src.main:app --workers 1 --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:${PORT:-8000}
 
 
