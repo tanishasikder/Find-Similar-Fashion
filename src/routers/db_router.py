@@ -1,12 +1,17 @@
 from typing import List
+from venv import logger
 from fastapi import APIRouter, Request, UploadFile, File, Form
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 import os
+from src.routers.input_router import remove_expired
+import httpx
 from src.core.limiter import limiter
 from src.schemas.db import supabase
 from src.services.insert import add_clothes
+from postgrest.exceptions import APIError
+
 router = APIRouter()
 
 TEMPLATE_PATH=os.getenv('TEMPLATE_PATH', 'templates')
@@ -41,6 +46,10 @@ async def get_clothes(
     '''
     # The form has a few attribute boxes, so drop the ones left empty
     attributes = [a.strip() for a in attributes if a.strip()]
+    
+    # Delete clothes if it has expired from database
+    remove_expired()
+
     clothes = {'color': color, 'category': category, 'attributes': attributes}
     file, content = None, None
     if image and image.filename != "":
@@ -48,4 +57,17 @@ async def get_clothes(
         content = await image.read()
 
     # Supabase calls block so run them off the event loop
-    return await run_in_threadpool(add_clothes, content, file, clothes)
+    try:
+        result = await run_in_threadpool(add_clothes, content, file, clothes)
+        return result
+    except APIError as e:
+        # Postgrest/Supabase returned a structured error - bad filter, RLS violation
+        logger.error(f'Supabase API Error: {e.message} | code={e.code} | details={e.details}')
+        raise
+    except httpx.TimeoutException:
+        logger.error('Supabase request timed out')
+        raise
+    except httpx.ConnectError:
+        logger.error('Could not reach Supabase - network/DNS issue')
+        raise
+
