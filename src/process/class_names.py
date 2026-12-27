@@ -1,16 +1,13 @@
-from dotenv import load_dotenv
-import os 
-from pathlib import Path
 import numpy as np
 import pandas as pd
 import json
 from collections import defaultdict
+from config import Settings
+from loader import annotation_dir
 
-load_dotenv()
+settings = Settings()
 
-BASE_DIR = Path(__file__).resolve().parents[2] # Project root, where .env lives
-
-annotations = BASE_DIR / os.getenv('ANNOTATION_DIR')
+annotations = annotation_dir(settings.direct)
 path = annotations / 'train_annotations.json'
 
 

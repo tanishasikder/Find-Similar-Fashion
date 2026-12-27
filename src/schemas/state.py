@@ -2,16 +2,13 @@ import os
 import json
 from pathlib import Path
 import torch
-from dotenv import load_dotenv
-
+from config import Settings
+from loader import class_labels, image_model
 from src.models.image_extraction import CNN, device
 
-load_dotenv()
-
-BASE_DIR = Path(__file__).resolve().parents[2] # Project root, where .env lives
-
-class_names = BASE_DIR / os.getenv('CLASS_LABELS')
-model_dir = BASE_DIR / os.getenv('IMAGE_MODEL')
+settings = Settings()   
+class_names = class_labels(settings.direct)
+model_dir = image_model(settings.direct)
 
 # Loads the colors, categories, and attributes in the order of the model outputs
 def classes():

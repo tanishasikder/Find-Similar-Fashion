@@ -4,20 +4,21 @@ import os
 import sys
 import json
 import csv
-from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parents[2] # Project root, where .env lives
 sys.path.insert(0, str(BASE_DIR)) # So this works as a script and as an import
 
+from config import Settings
+from loader import type_label, fashion_labels, fashion_data, cropped_images, cropped_csv
 from src.process.process_color import hex_to_category
 
-load_dotenv()
+settings = Settings()
 
-categories = BASE_DIR / os.getenv('TYPE_LABEL')
-cloth_labels = BASE_DIR / os.getenv('FASHION_LABELS')
-cloth_images = BASE_DIR / os.getenv('IMAGE_FASHION_DIR')
-crop_images = BASE_DIR / os.getenv('CROPPED_IMAGES')
-crop_csv = BASE_DIR / os.getenv('CROPPED_CSV', 'image_crop.csv')
+categories = type_label(settings.direct)
+cloth_labels = fashion_labels(settings.direct)
+cloth_images = fashion_data(settings.direct)
+crop_images = cropped_images(settings.direct)
+crop_csv = cropped_csv(settings.direct)
 
 def get_type_labels():
     objects = []

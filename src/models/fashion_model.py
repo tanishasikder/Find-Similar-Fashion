@@ -9,15 +9,13 @@ from torchvision import datasets, transforms
 from torch.utils.data import DataLoader
 import csv
 import numpy as np
-from dotenv import load_dotenv
+from loader import cropped_csv
+from config import Settings
 from torch.utils.data import Dataset
 import torch
 
-load_dotenv()
-
-BASE_DIR = Path(__file__).resolve().parents[2] # Project root, where .env lives
-
-files = BASE_DIR / os.getenv('CROPPED_CSV')
+settings = Settings() # Project root, where .env lives
+files = cropped_csv(settings.direct)
 
 # Load in images in the order of the csv file
 class FashionData(Dataset):

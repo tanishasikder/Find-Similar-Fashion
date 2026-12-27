@@ -1,6 +1,5 @@
 import mlflow.pytorch
 import torch
-import os
 import copy
 import json
 import torch.nn as nn
@@ -18,6 +17,8 @@ root_dir = current_dir.parents[1]
 
 sys.path.insert(0, str(root_dir)) # Fix the path before importing below classes
 
+from config import Settings
+from loader import cropped_images, image_model
 from src.core.tracking_config import Dagshub_Track
 from src.models.image_extraction import CNN, device
 from src.models.image_data import ImageData, get_class_names
@@ -25,8 +26,10 @@ from src.process.transform import fashion_transform, eval_transform
 
 load_dotenv()
 
-image_dir = os.environ.get('CROPPED_IMAGES')
-image_path = os.environ.get('IMAGE_MODEL')
+settings = Settings()
+
+image_dir = cropped_images(settings.direct)
+image_path = image_model(settings.direct)
 
 sets = ['train', 'test']
 

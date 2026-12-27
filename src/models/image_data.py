@@ -8,16 +8,15 @@ import numpy as np
 from dotenv import load_dotenv
 from torch.utils.data import Dataset
 import torch
-
+from config import Settings
+from loader import cropped_images, cropped_csv
 from src.process.process_color import COLOR_NAMES, get_colors
 from src.process.transform import fashion_transform
 
-load_dotenv()
+settings = Settings() # Project root, where .env lives
 
-BASE_DIR = Path(__file__).resolve().parents[2] # Project root, where .env lives
-
-cropped = BASE_DIR / os.getenv('CROPPED_IMAGES')
-names = BASE_DIR / os.getenv('CROPPED_CSV')
+cropped = cropped_images(settings.direct)
+names = cropped_csv(settings.direct)
 
 # Columns in the csv: file name, color, category, attributes
 FILE, COLOR, CATEGORY, ATTR = 0, 1, 2, 3
