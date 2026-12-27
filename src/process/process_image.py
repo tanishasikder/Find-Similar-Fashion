@@ -8,8 +8,7 @@ import csv
 BASE_DIR = Path(__file__).resolve().parents[2] # Project root, where .env lives
 sys.path.insert(0, str(BASE_DIR)) # So this works as a script and as an import
 
-from config import Settings
-from loader import type_label, fashion_labels, fashion_data, cropped_images, cropped_csv
+from src.core.paths import Settings, type_label, fashion_labels, fashion_data, cropped_images, cropped_csv
 from src.process.process_color import hex_to_category
 
 settings = Settings()

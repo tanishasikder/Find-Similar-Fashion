@@ -8,8 +8,7 @@ import numpy as np
 from dotenv import load_dotenv
 from torch.utils.data import Dataset
 import torch
-from config import Settings
-from loader import cropped_images, cropped_csv
+from src.core.paths import Settings, cropped_images, cropped_csv
 from src.process.process_color import COLOR_NAMES, get_colors
 from src.process.transform import fashion_transform
 

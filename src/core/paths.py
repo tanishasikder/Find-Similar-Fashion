@@ -1,5 +1,9 @@
-import json
 from pathlib import Path
+from pydantic_settings import BaseSettings
+
+class Settings(BaseSettings):
+    # Project root: this file is in src/core, two folders down
+    direct: Path = Path(__file__).resolve().parents[2]
 
 paths = {
     "image_fashion_dir": "data/Fashion_Images/image_data",

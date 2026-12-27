@@ -9,8 +9,7 @@ from torchvision import datasets, transforms
 from torch.utils.data import DataLoader
 import csv
 import numpy as np
-from loader import cropped_csv
-from config import Settings
+from src.core.paths import Settings, cropped_csv
 from torch.utils.data import Dataset
 import torch
 

@@ -2,8 +2,7 @@ import os
 import json
 from pathlib import Path
 import torch
-from config import Settings
-from loader import class_labels, image_model
+from src.core.paths import Settings, class_labels, image_model
 from src.models.image_extraction import CNN, device
 
 settings = Settings()   

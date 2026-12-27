@@ -2,8 +2,7 @@ import numpy as np
 import pandas as pd
 import json
 from collections import defaultdict
-from config import Settings
-from loader import annotation_dir
+from src.core.paths import Settings, annotation_dir
 
 settings = Settings()
 
