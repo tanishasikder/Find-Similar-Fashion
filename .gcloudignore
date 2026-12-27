@@ -1,0 +1,19 @@
+.env
+mlflow.db
+mlruns/
+# Keep data/ out of git except the class labels the app loads at startup
+data/*
+!data/Labels/
+data/Labels/*
+!data/Labels/image_extraction_classes.json
+__pycache__/
+*.pyc
+*.log
+notebooks/
+gha-creds-*.json
+.git
+.venv
+venv
+env
+node_modules
+.pytest_cache

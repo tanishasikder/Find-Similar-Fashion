@@ -4,7 +4,6 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
-import httpx
 from src.core.limiter import limiter
 from src.core.tracking_config import Dagshub_Track
 from src.routers.input_router import router as input_router
