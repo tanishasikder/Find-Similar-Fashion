@@ -12,11 +12,11 @@ jwt_url = os.environ.get('JWT_URL')
 
 JWKS_URL = jwt_url
 EXPECTED_AUDIENCE = "authenticated"
-EXPECTED_ISSUER = os.environ.get('EXPECTED_ISSUER')
+JWT_ISSUER = os.environ.get('JWT_ISSUER')
 
 # Without these jwt.decode would silently skip the issuer check
-if not JWKS_URL or not EXPECTED_ISSUER:
-    raise RuntimeError('JWT_URL and EXPECTED_ISSUER must be set in the environment')
+if not JWKS_URL or not JWT_ISSUER:
+    raise RuntimeError('JWT_URL and JWT_ISSUER must be set in the environment')
 
 jwks_client = PyJWKClient(JWKS_URL)
 
@@ -45,7 +45,7 @@ def verify_jwt(credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme
             # Never allow HS256 here, these are public keys
             algorithms=['ES256', 'RS256'],
             audience=EXPECTED_AUDIENCE,
-            issuer=EXPECTED_ISSUER
+            issuer=JWT_ISSUER
         )
         return payload
 
