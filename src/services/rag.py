@@ -7,6 +7,7 @@ from langchain.tools import tool
 from langchain_groq import ChatGroq
 from langchain_pinecone import PineconeEmbeddings, PineconeVectorStore
 from pinecone import Pinecone
+from src.core.secrets import get_secret
 
 load_dotenv()
 
@@ -31,14 +32,14 @@ def get_embeddings():
     # llama-text-embed-v2 outputs 1024 numbers, which must match the index dimension
     return PineconeEmbeddings(
         model="llama-text-embed-v2",
-        pinecone_api_key=os.environ["PINECONE_API_KEY"],
+        pinecone_api_key=get_secret("PINECONE_API_KEY"),
     )
 
 @lru_cache(maxsize=1)
 def get_vector_store():
     """Connect to an existing Pinecone index. Cached so it is only built once per process"""
     # Made here instead of at import so the app can still start without the keys
-    pc = Pinecone(api_key=os.environ["PINECONE_API_KEY"])
+    pc = Pinecone(api_key=get_secret("PINECONE_API_KEY"))
     index = pc.Index(os.environ["PINECONE_INDEX_NAME"])
 
     return PineconeVectorStore(
@@ -102,7 +103,7 @@ def make_agent():
     """Create the Groq agent and connect its retrieval tool. Built once and reused"""
     model = ChatGroq(
         model="openai/gpt-oss-120b", # Supports tool calling on Groq
-        api_key=os.environ["GROQ_API_KEY"],
+        api_key=get_secret("GROQ_API_KEY"),
         temperature=0.2,
         max_tokens=2048,
     )

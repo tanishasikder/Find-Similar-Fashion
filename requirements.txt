@@ -28,6 +28,9 @@ redis==8.1.0
 supabase==2.31.0
 postgrest==2.31.0
 
+# API keys (src/core/secrets.py)
+google-cloud-secret-manager==2.29.0
+
 # Image model
 torch==2.8.0+cpu ; sys_platform == "linux"
 torchvision==0.23.0+cpu ; sys_platform == "linux"
@@ -96,13 +99,18 @@ frozenlist==1.8.0
 fsspec==2025.10.0
 gitdb==4.0.12
 gitpython==3.1.46
+google-api-core==2.30.3
 google-auth==2.62.0
+googleapis-common-protos==1.75.0
 gql==4.0.0
 graphene==3.4.3
 graphql-core==3.2.7
 graphql-relay==3.2.0
 greenlet==3.2.4
 groq==0.37.1
+grpc-google-iam-v1==0.14.4
+grpcio==1.86.1
+grpcio-status==1.71.2
 h11==0.16.0
 h2==4.4.1
 hpack==4.2.0
@@ -158,6 +166,7 @@ pinecone-plugin-assistant==1.8.0
 pinecone-plugin-interface==0.0.7
 prompt-toolkit==3.0.51
 propcache==0.4.1
+proto-plus==1.28.2
 protobuf==5.29.5
 pyarrow==22.0.0
 pyasn1==0.6.1

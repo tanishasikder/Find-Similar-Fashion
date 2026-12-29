@@ -5,11 +5,10 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 import os
-from src.routers.input_router import remove_expired
 import httpx
 from src.core.limiter import limiter
 from src.schemas.db import supabase
-from src.services.insert import add_clothes
+from src.services.insert import add_clothes, remove_expired
 from postgrest.exceptions import APIError
 
 router = APIRouter()

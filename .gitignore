@@ -11,3 +11,4 @@ __pycache__/
 *.log
 notebooks/
 gha-creds-*.json
+upload_secrets.py

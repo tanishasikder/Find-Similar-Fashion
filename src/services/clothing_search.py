@@ -1,11 +1,11 @@
 import base64
 import io
-import os
 from functools import lru_cache
 from typing import List
 from channel3_sdk import Channel3
 from dotenv import load_dotenv
 from PIL import Image
+from src.core.secrets import get_secret
 
 load_dotenv()
 
@@ -15,7 +15,7 @@ MAX_SIDE = 1024 # Big enough for image search, keeps the request small
 def get_client():
     # Made on first use instead of at import so the app can still start without the key
     return Channel3(
-        api_key=os.environ['CHANNEL3_API_KEY'],
+        api_key=get_secret('CHANNEL3_API_KEY'),
         country='US',
         currency='USD',
     )
